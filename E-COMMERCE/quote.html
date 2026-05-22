@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request a Print Quote | Avai & Sons Publishers</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .quote-container {
+            max-width: 720px;
+            margin: 3rem auto;
+            padding: 0 5%;
+        }
+
+        .form-card {
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .form-card h1 {
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-card .form-subtitle {
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        /* Form Layout Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Span full width utility classes */
+        .span-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Interactive Form Fields */
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        /* Focus interactive states using 30% Brand Green */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #778c51;
+            background-color: #ffffff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Help text inside form blocks */
+        .field-help {
+            color: #64748b;
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        /* Terracotta Global Action Button */
+        .submit-btn {
+            background-color: #ab520e;
+            color: #ffffff;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #8c420b;
+        }
+
+        /* Responsive adjustments for narrow viewports */
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand-container">
+            <img src="images/logo.png" alt="Avai & Sons Logo" class="logo-icon">
+            <div class="brand-text">Avai & Sons <span>Publishers</span></div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop Supply</a></li>
+                <li><a href="about.html">Our History</a></li>
+                <li><a href="quote.html" class="active">Request Quote</a></li>
+                <li class="cart-icon-container">
+                    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="quote-container">
+        <div class="form-card">
+            <h1>Manuscript Production Intake</h1>
+            <p class="form-subtitle">Submit your text layout requirements below. Our print room masters will evaluate your volume layout and return an institutional asset cost proposal within two business sessions.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-grid">
+                    
+                    <div class="form-group">
+                        <label for="author-name">Full Name / Institution</label>
+                        <input type="text" id="author-name" name="author-name" required placeholder="e.g., Habibti">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author-email">Email Address</label>
+                        <input type="email" id="author-email" name="author-email" required placeholder="name@domain.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-title">Manuscript Working Title</label>
+                        <input type="text" id="project-title" name="project-title" required placeholder="The Iceman Monopoly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="print-quantity">Desired Print Run Volume</label>
+                        <input type="number" id="print-quantity" name="print-quantity" min="50" required placeholder="Minimum 50 units">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stock-grade">Paper Stock Choice</label>
+                        <select id="stock-grade" name="stock-grade" required>
+                            <option value="" disabled selected>Select stock specification...</option>
+                            <option value="cream-premium">Heavy Cream Premium Stock (80lb)</option>
+                            <option value="antique-linen">Antique Linen Textured Finish (70lb)</option>
+                            <option value="reclaimed-kraft">Reclaimed Industrial Kraft Grain</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="binding-type">Binding Specification</label>
+                        <select id="binding-type" name="binding-type" required>
+                            <option value="" disabled selected>Select bind architecture...</option>
+                            <option value="casebound-hardback">Casebound Hardback (Thread Sewn)</option>
+                            <option value="perfect-softbound">Perfect Softbound (Flexible Spine)</option>
+                            <option value="saddle-stitch">Saddle-Stitched Brochure Booklet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group span-full">
+                        <label for="layout-directions">Specific Layout or Margin Directions</label>
+                        <textarea id="layout-directions" name="layout-directions" placeholder="Specify any unique trim sizes, signature layout styles, or raw text blocks to incorporate..."></textarea>
+                        <span class="field-help">If you require custom page dimension trimming or particular endpaper finishes, note them here.</span>
+                    </div>
+
+                    <div class="span-full">
+                        <button type="submit" class="submit-btn">Calculate Production Proposal</button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Avai & Sons Publishers. All institutional rights preserved.</p>
+    </footer>
+
+    <script src="quote.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our History | Avai & Sons Publishers</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .about-hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.85));
+            color: #ffffff;
+            text-align: center;
+            padding: 4rem 5%;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-hero p {
+            font-style: italic;
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .about-wrapper {
+            display: flex;
+            gap: 3rem;
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Left Main Content: The Narrative */
+        .history-narrative {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .history-narrative h2 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #778c51; /* 30% Secondary Brand Green */
+            padding-bottom: 0.5rem;
+        }
+
+        .history-narrative p {
+            color: #1e293b;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .history-narrative blockquote {
+            font-style: italic;
+            border-left: 4px solid #ab520e; /* 10% Terracotta interactive accent */
+            padding-left: 1.25rem;
+            margin: 2rem 0;
+            color: #475569;
+            font-size: 1.1rem;
+        }
+
+        /* Right Side Content: Pillars & Stats Sidebar */
+        .history-sidebar {
+            flex: 0 0 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-card h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-card h3 svg {
+            width: 20px;
+            height: 20px;
+            stroke: #778c51;
+        }
+
+        .pillar-list {
+            list-style: none;
+        }
+
+        .pillar-list li {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .pillar-list strong {
+            color: #0f172a;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Fixed Archive Container to constrain uploaded graphics */
+        .archive-frame-placeholder {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+        }
+
+        /* Scales your photographic content elegantly inside the column frame */
+        .archive-frame-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 868px) {
+            .about-wrapper {
+                flex-direction: column;
+            }
+            .history-sidebar {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand-container">
+            <img src="images/logo.png" alt="Avai & Sons Logo" class="logo-icon">
+            <div class="brand-text">Avai & Sons <span>Publishers</span></div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop Supply</a></li>
+                <li><a href="about.html" class="active">Our History</a></li>
+                <li><a href="quote.html">Request Quote</a></li>
+                <li class="cart-icon-container">
+                    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <h1>Our History</h1>
+            <p>Ink in our veins, precision in our binding rooms.</p>
+        </section>
+
+        <div class="about-wrapper">
+            
+            <article class="history-narrative">
+                <h2>The Printing House Story</h2>
+                <p>Founded on a dedication to deep classical typography and high-grade bookbindery, Avai & Sons Publishers began as a modest independent press room. Over the years, we have grown to bridge the gap between historic artistic craftsmanship and industrial volume distribution logistics.</p>
+                
+                <blockquote>
+                    "A book is not merely a collection of written phrases; it is a physical monument constructed out of fine linen paper, rich binding boards, and pristine, unhurried ink absorption."
+                </blockquote>
+
+                <p>Today, we serve a dual purpose: equipping modern local press rooms across the region with high-fidelity raw materials like our specialized Carbon Black ink and antique stock grades, while simultaneously working directly with independent authors to edit, format, and publish exquisite literary prints.</p>
+            </article>
+
+            <aside class="history-sidebar">
+                
+                <div class="sidebar-card">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Founding Pillars
+                    </h3>
+                    <ul class="pillar-list">
+                        <li>
+                            <strong>Absolute Contrast Precision</strong>
+                            Ensuring deep textual legibility through verified chemical ink formulas and rich stock materials.
+                        </li>
+                        <li>
+                            <strong>Structural Longevity</strong>
+                            Utilizing premium heavyweight binding layouts so finished editions endure across generational collections.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                        Press Archives
+                    </h3>
+                    <div class="archive-frame-placeholder">
+                        <img src="images/printing-room.png" alt="Printing Room Machinery and Materials Asset">
+                    </div>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Avai & Sons Publishers. All institutional rights preserved.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Avai & Sons Publishers</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .cart-container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        /* Inventory Table Column Wrapper */
+        .cart-main {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .cart-main h1 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #778c51; /* 30% Secondary Brand Green */
+            padding-bottom: 0.5rem;
+        }
+
+        /* Empty State Layout Box */
+        .empty-cart-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .empty-cart-state p {
+            color: #475569;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Utility classes for structural switching via JS later */
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* Semantic Inventory Data Table */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .cart-table th {
+            color: #475569;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem 0.5rem;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .cart-table td {
+            padding: 1.5rem 0.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+            vertical-align: middle;
+        }
+
+        .item-details .item-name {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-details .item-meta {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        /* Numerical & Quantity Alignment formatting */
+        .col-qty input {
+            width: 60px;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .col-qty input:focus {
+            outline: none;
+            border-color: #778c51;
+            background-color: #ffffff;
+        }
+
+        .price-text {
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        /* Order Summary Ledger Sidebar */
+        .cart-sidebar {
+            flex: 0 0 340px;
+            align-self: flex-start;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .summary-card {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .summary-card h2 {
+            color: #0f172a;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .summary-row.total-row {
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 1rem;
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #0f172a;
+            font-size: 1.15rem;
+        }
+
+        .summary-row span:last-child {
+            font-family: monospace;
+        }
+
+        /* Terracotta Global Checkout Form Action Trigger */
+        .checkout-btn {
+            background-color: #ab520e;
+            color: #ffffff;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background-color: #8c420b;
+        }
+
+        /* Disabled action layout adjustments */
+        .checkout-btn:disabled {
+            background-color: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: #778c51;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Breakpoint for Stacked Layout */
+        @media (max-width: 868px) {
+            .cart-container {
+                flex-direction: column;
+            }
+            .cart-sidebar {
+                width: 100%;
+                flex: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand-container">
+            <img src="images/logo.png" alt="Avai & Sons Logo" class="logo-icon">
+            <div class="brand-text">Avai & Sons <span>Publishers</span></div>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop Supply</a></li>
+                <li><a href="about.html">Our History</a></li>
+                <li><a href="quote.html">Request Quote</a></li>
+                <li class="cart-icon-container">
+                    <a href="cart.html" class="active">Cart (<span id="cart-count">0</span>)</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        
+        <section class="cart-main">
+            <h1>Review Institutional Order</h1>
+            
+            <div id="empty-cart-msg" class="empty-cart-state">
+                <p>Your production layout basket is currently empty.</p>
+                <a href="shop.html" class="checkout-btn" style="display: inline-block; width: auto; padding: 0.75rem 2rem;">Browse Materials Depot</a>
+            </div>
+            
+            <div id="active-cart-ledger" class="is-hidden">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Material Description</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="item-details">
+                                <span class="item-name">Premium Carbon Black Ink Cartridge</span>
+                                <span class="item-meta">Grade: High-Fidelity Industrial Volume</span>
+                            </td>
+                            <td class="col-qty">
+                                <input type="number" value="1" min="1">
+                            </td>
+                            <td class="price-text">Ksh. 145.00</td>
+                            <td class="price-text">Ksh. 145.00</td>
+                        </tr>
+                        <tr>
+                            <td class="item-details">
+                                <span class="item-name">Antique Linen Textured Paper Stock</span>
+                                <span class="item-meta">Specification: 70lb Block / 500 Sheets</span>
+                            </td>
+                            <td class="col-qty">
+                                <input type="number" value="3" min="1">
+                            </td>
+                            <td class="price-text">Ksh. 65.00</td>
+                            <td class="price-text">Ksh. 195.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <a href="shop.html" class="continue-shopping">&larr; Return to Material Supplies</a>
+                <button id="clear-cart-btn" style="background: none; border: 1px solid #cbd5e1; color: #64748b; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-size: 0.9rem; margin-top: 1.5rem;">
+                    Clear Entire Basket
+                </button>
+            </div>
+        </section>
+
+        <aside class="cart-sidebar">
+            <div class="summary-card">
+                <h2>Order Summary</h2>
+                
+                <div class="summary-row">
+                    <span>Items Subtotal</span>
+                    <span id="summary-subtotal">Ksh. 0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Logistics &amp; Shipping</span>
+                    <span id="summary-shipping">Ksh. 0.00</span>
+                </div>
+                
+                <div class="summary-row total-row">
+                    <span>Total Cost</span>
+                    <span id="summary-total">Ksh. 0.00</span>
+                </div>
+
+                <form action="#" method="POST" style="margin-top: 1.5rem;">
+                    <button type="submit" id="checkout-action-btn" class="checkout-btn" disabled>Proceed to Secure Checkout</button>
+                </form>
+            </div>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Avai & Sons Publishers. All institutional rights preserved.</p>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>
